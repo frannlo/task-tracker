@@ -19,14 +19,13 @@ public class TaskService {
         this.repository = repository;
     }
 
-    // 1. Agregar tarea
-    public Task addTask(String description) {
-        // Validación: No permitir descripciones vacías
-        if (description == null || description.trim().isEmpty()) {
-            throw new IllegalArgumentException("Error: La descripción de la tarea no puede estar vacía.");
+    public Task addTask(String description){
+        //Validamos que la descripcion no sea nula o vacía
+        if(description == null || description.trim().isEmpty()){
+            throw new IllegalArgumentException("La descripción de la tarea no puede ser nula o vacía");
         }
 
-        // Se autogenera el ID, el estado inicial (TODO) y las fechas
+        //Creamos una nueva tarea con un ID único, la descripción proporcionada, el estado inicial TODO y la fecha de creación actual
         Task newTask = new Task(
             UUID.randomUUID(),
             description,
@@ -34,45 +33,43 @@ public class TaskService {
             LocalDateTime.now(),
             LocalDateTime.now()
         );
-
+        //Agregamos la nueva tarea al repositorio y la retornamos
         repository.add(newTask);
         return newTask;
     }
 
-    // 2. Actualizar tarea
-    public Task updateTask(UUID id, String newDescription) {
-        if (newDescription == null || newDescription.trim().isEmpty()) {
-            throw new IllegalArgumentException("Error: La nueva descripción no puede estar vacía.");
+    //Actualizar tarea
+    public Task updateTask(UUID id, String description){
+        if(description == null || description.trim().isEmpty()){
+            throw new IllegalArgumentException("La descripción de la tarea no puede ser nula o vacía");
         }
 
-        Task task = repository.findById(id);
-        // Validación: No permitir IDs que no existen
-        if (task == null) {
-            throw new IllegalArgumentException("Error: No se encontró ninguna tarea con el ID " + id);
+        //Traemos la tarea existente del repositorio usando su ID
+        Task tareaExistente = repository.findById(id);
+        if(tareaExistente == null){
+            throw new IllegalArgumentException("No se encontró la tarea con el ID proporcionado");
         }
-
-        task.setDescription(newDescription);
-        task.setUpdatedAt(LocalDateTime.now()); // Actualizamos la fecha de modificación
-        repository.save(); 
-
-        return task;
-    }
-
-    // 3. Cambiar estado
-    public Task changeStatus(UUID id, TaskStatus newStatus) {
-        Task task = repository.findById(id);
-        if (task == null) {
-            throw new IllegalArgumentException("Error: No se encontró ninguna tarea con el ID " + id);
-        }
-
-        task.setStatus(newStatus);
-        task.setUpdatedAt(LocalDateTime.now());
+        //Actualizamos la descripción y la fecha de actualización de la tarea existente
+        tareaExistente.setDescription(description);
+        tareaExistente.setUpdatedAt(LocalDateTime.now());
+        //Guardamos la tarea actualizada en el repositorio y la retornamos
         repository.save();
-
-        return task;
+        return tareaExistente;
     }
 
-    // 4. Listar tareas (con filtro opcional)
+    //Cambiar estado de tarea
+    public Task changeStatus(UUID id, TaskStatus newStatus){
+        Task tareaExistente = repository.findById(id);
+        if(tareaExistente == null){
+            throw new IllegalArgumentException("No se encontró la tarea con el ID proporcionado");
+        }
+        tareaExistente.setStatus(newStatus);
+        tareaExistente.setUpdatedAt(LocalDateTime.now());
+        repository.save();
+        return tareaExistente;
+    }
+
+    //Listar tareas
     public List<Task> listTasks(TaskStatus statusFilter) {
         List<Task> allTasks = repository.findAll();
         
@@ -87,12 +84,14 @@ public class TaskService {
             .collect(Collectors.toList());
     }
 
-    // 5. Borrar tarea (Delega al repositorio tras validar)
-    public void deleteTask(UUID id) {
-        Task task = repository.findById(id);
-        if (task == null) {
-            throw new IllegalArgumentException("Error: No se encontró ninguna tarea con el ID " + id);
-        }
+    //Borrar tarea
+    public void deleteTask(UUID id){
+        Task tareaExistente = repository.findById(id);
+        if(tareaExistente == null){
+            throw new IllegalArgumentException("No se encontró la tarea con el ID proporcionado");
+        }   
         repository.delete(id);
+        repository.save();
+    
     }
 }

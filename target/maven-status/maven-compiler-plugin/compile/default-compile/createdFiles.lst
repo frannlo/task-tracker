@@ -1,0 +1,7 @@
+tasktracker\model\TaskStatus.class
+tasktracker\repository\TaskRepository$1.class
+tasktracker\service\TaskService.class
+tasktracker\repository\TaskRepository.class
+tasktracker\model\Task.class
+tasktracker\Main.class
+tasktracker\cli\ConsoleCLI.class

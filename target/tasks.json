@@ -1,0 +1,25 @@
+[ {
+  "id" : "e2d43155-9fce-4ee4-bdaa-92feba54e426",
+  "description" : "Aprobar los exámenes finales",
+  "status" : "IN_PROGRESS",
+  "createdAt" : [ 2026, 3, 3, 1, 23, 59, 56660700 ],
+  "updatedAt" : [ 2026, 3, 3, 1, 32, 37, 551042400 ]
+}, {
+  "id" : "a6efab3b-d886-4c59-847c-5b90d956952b",
+  "description" : "Repasar diagramas UML para el final de Sistemas Administrativos 2",
+  "status" : "TODO",
+  "createdAt" : [ 2026, 3, 3, 1, 28, 5, 426582800 ],
+  "updatedAt" : [ 2026, 3, 3, 1, 28, 5, 426582800 ]
+}, {
+  "id" : "a305f1ef-8991-4366-a73a-f577c63ef945",
+  "description" : "Averiguar costos de estampar diseños personalizados en remeras oversize",
+  "status" : "TODO",
+  "createdAt" : [ 2026, 3, 3, 1, 28, 44, 121667500 ],
+  "updatedAt" : [ 2026, 3, 3, 1, 28, 44, 121667500 ]
+}, {
+  "id" : "ec882383-385f-4675-a07c-c60fd0fdf66f",
+  "description" : "Sobrevivir 2 días en State",
+  "status" : "TODO",
+  "createdAt" : [ 2026, 3, 3, 1, 28, 52, 334511900 ],
+  "updatedAt" : [ 2026, 3, 3, 1, 32, 11, 216679200 ]
+} ]
